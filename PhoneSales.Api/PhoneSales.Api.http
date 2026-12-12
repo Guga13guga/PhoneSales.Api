@@ -1,0 +1,6 @@
+@PhoneSales.Api_HostAddress = http://localhost:5234
+
+GET {{PhoneSales.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
