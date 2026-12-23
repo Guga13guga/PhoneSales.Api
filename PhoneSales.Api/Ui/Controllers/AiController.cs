@@ -16,9 +16,9 @@ public class AiController : ControllerBase
     }
 
     [HttpGet("generate")]
-    public async Task<IActionResult> GenerateResponse(string prompt, string? interactionId)
+    public async Task<IActionResult> GenerateResponse(string prompt,string? systemPrompt, string? interactionId)
     {
-        var response = await _aiService.GenerateResponseAsync(prompt, interactionId);
+        var response = await _aiService.GenerateResponseAsync(prompt, systemPrompt, interactionId);
         if (response == null)
         {
             return NotFound();
