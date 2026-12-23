@@ -15,7 +15,7 @@ public class AiService: IAiService
 
     public async Task<TextDelta?> GenerateResponseAsync(string prompt)
     {
-        var apiKey = _configuration["GeminiApi"];
+        var apiKey = Environment.GetEnvironmentVariable("GeminiApi");
         var client = new Client(apiKey: apiKey);
 
         var response = await client.Interactions.CreateAsync(new CreateModelInteraction
