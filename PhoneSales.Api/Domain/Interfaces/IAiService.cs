@@ -1,8 +1,9 @@
 ﻿using Google.GenAI.Interactions.Models.Interactions;
+using PhoneSales.Api.Domain.Dtos.Ai;
 
 namespace PhoneSales.Api.Domain.Interfaces;
 
 public interface IAiService
 {
-    Task<string> GenerateResponseAsync(string prompt, CancellationToken ct = default);
+    Task<AiResponse> GenerateResponseAsync(string prompt, string? interactionId)
 }
