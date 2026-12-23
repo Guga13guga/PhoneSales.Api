@@ -1,12 +1,31 @@
+using Microsoft.EntityFrameworkCore;
+using PhoneSales.Api.Domain.Interfaces;
+using PhoneSales.Api.Domain.Services;
+
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-
 builder.Services.AddControllers();
-
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<IPhonesService, PhonesServices>();
+
+if (builder.Environment.IsProduction())
+{
+    var connectionString = Environment.GetEnvironmentVariable("ConnectionString");
+    builder.Services.AddDbContext<PhoneSales.Api.Core.Database.PhoneSalesDbContext>(options =>
+    {
+        options.UseNpgsql(connectionString);
+    });
+}
+else
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    builder.Services.AddDbContext<PhoneSales.Api.Core.Database.PhoneSalesDbContext>(options =>
+    {
+        options.UseNpgsql(connectionString);
+    });
+}
+
 var app = builder.Build();
+
 
 
 app.UseSwagger();

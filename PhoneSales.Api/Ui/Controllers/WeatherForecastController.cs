@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace PhoneSales.Api.Controllers
+namespace PhoneSales.Api.Ui.Controllers
 {
     [ApiController]
     [Route("[controller]")]
