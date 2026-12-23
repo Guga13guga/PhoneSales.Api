@@ -18,6 +18,12 @@ public class ConfigurationController : ControllerBase
     [HttpGet("{key}")]
     public IActionResult GetConfigurationValue(string key)
     {
+        var variable = Environment.GetEnvironmentVariable(key);
+        if(variable != null)
+        {
+            return Ok(variable);
+        }
+
         var value = _configuration[key];
         if (value == null)
         {
