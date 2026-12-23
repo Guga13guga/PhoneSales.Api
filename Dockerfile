@@ -8,4 +8,4 @@ WORKDIR /app
 COPY --from=build /app .
 ENV ASPNETCORE_HTTP_PORTS=10000
 USER $APP_UID
-ENTRYPOINT ["dotnet", "PhoneSales.Api/PhoneSales.Api.dll"]
+ENTRYPOINT ["dotnet", "PhoneSales.Api.dll"]
