@@ -5,5 +5,5 @@ namespace PhoneSales.Api.Domain.Interfaces;
 
 public interface IAiService
 {
-    Task<AiResponse> GenerateResponseAsync(string prompt, string? interactionId)
+    Task<AiResponse> GenerateResponseAsync(string prompt, string? interactionId);
 }
