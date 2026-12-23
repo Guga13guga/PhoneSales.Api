@@ -1,3 +1,4 @@
+using Google.GenAI;
 using Microsoft.EntityFrameworkCore;
 using PhoneSales.Api.Domain.Interfaces;
 using PhoneSales.Api.Domain.Services;
@@ -7,6 +8,10 @@ builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IPhonesService, PhonesServices>();
 builder.Services.AddScoped<IAttachmentsServices, AttachmentsServices>();
+var geminiApiKey = Environment.GetEnvironmentVariable("GeminiApi")
+    ?? throw new InvalidOperationException("GeminiApi is not configured.");
+
+builder.Services.AddSingleton(new Client(apiKey: geminiApiKey));
 builder.Services.AddScoped<IAiService, AiService>();
 builder.Services.AddScoped<ISmtpService, SmtpService>();
 

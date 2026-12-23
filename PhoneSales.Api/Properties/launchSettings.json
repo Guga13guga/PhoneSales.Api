@@ -7,7 +7,11 @@
       "launchBrowser": false,
       "applicationUrl": "http://localhost:5234",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "SENDER_EMAIL": "itstepse@gmail.com",
+        "SENDER_PASSWORD": "mitl tdzy onsi rqrv",
+        "SMTP_ADDRESS": "smtp.gmail.com",
+        "GeminiApi": "test"
       }
     },
     "https": {
@@ -16,7 +20,11 @@
       "launchBrowser": false,
       "applicationUrl": "https://localhost:7220;http://localhost:5234",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "SENDER_EMAIL": "you@gmail.com",
+        "SENDER_PASSWORD": "your-app-password",
+        "SMTP_ADDRESS": "smtp.gmail.com",
+        "GeminiApi": "test"
       }
     }
   }
