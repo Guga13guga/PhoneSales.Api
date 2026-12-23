@@ -4,5 +4,5 @@ namespace PhoneSales.Api.Domain.Interfaces;
 
 public interface IAiService
 {
-    Task<TextDelta?> GenerateResponseAsync(string prompt);
+    Task<string> GenerateResponseAsync(string prompt, CancellationToken ct = default);
 }

@@ -8,6 +8,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IPhonesService, PhonesServices>();
 builder.Services.AddScoped<IAttachmentsServices, AttachmentsServices>();
 builder.Services.AddScoped<IAiService, AiService>();
+builder.Services.AddScoped<ISmtpService, SmtpService>();
 
 if (builder.Environment.IsProduction())
 {
