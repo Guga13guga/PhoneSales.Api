@@ -22,6 +22,44 @@ namespace PhoneSales.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("PhoneSales.Api.Core.Entities.Attachments", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<byte[]>("Data")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<int>("PhoneId")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("Size")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PhoneId");
+
+                    b.ToTable("Attachments", "Sales");
+                });
+
             modelBuilder.Entity("PhoneSales.Api.Core.Entities.PhoneModel", b =>
                 {
                     b.Property<int>("Id")
@@ -74,6 +112,22 @@ namespace PhoneSales.Api.Migrations
                         .IsUnique();
 
                     b.ToTable("Phones", "Sales");
+                });
+
+            modelBuilder.Entity("PhoneSales.Api.Core.Entities.Attachments", b =>
+                {
+                    b.HasOne("PhoneSales.Api.Core.Entities.PhoneModel", "Phone")
+                        .WithMany("Attachments")
+                        .HasForeignKey("PhoneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Phone");
+                });
+
+            modelBuilder.Entity("PhoneSales.Api.Core.Entities.PhoneModel", b =>
+                {
+                    b.Navigation("Attachments");
                 });
 #pragma warning restore 612, 618
         }

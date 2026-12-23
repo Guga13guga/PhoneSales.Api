@@ -43,4 +43,6 @@ public class PhoneModel
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public DateTime? UpdatedAt { get; set; }
+
+    public List<Attachments> Attachments { get; set; }
 }

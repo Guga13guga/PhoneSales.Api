@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IPhonesService, PhonesServices>();
+builder.Services.AddScoped<IAttachmentsServices, AttachmentsServices>();
 
 if (builder.Environment.IsProduction())
 {
