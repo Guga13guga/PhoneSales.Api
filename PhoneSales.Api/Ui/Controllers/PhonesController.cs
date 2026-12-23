@@ -13,6 +13,13 @@ public class PhonesController : ControllerBase
         _phonesService = phonesService;
     }
 
+    [HttpPost("add-few")]
+    public IActionResult AddFewPhones([FromBody] List<Domain.Dtos.Phone.PhoneRequest> phoneRequests)
+    {
+        _phonesService.AddFewPhones(phoneRequests);
+        return Ok();
+    }
+
     [HttpPost]
     public IActionResult AddPhone([FromBody] Domain.Dtos.Phone.PhoneRequest phoneRequest)
     {

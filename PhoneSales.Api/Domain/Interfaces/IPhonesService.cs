@@ -4,7 +4,9 @@ namespace PhoneSales.Api.Domain.Interfaces;
 
 public interface IPhonesService
 {
-   void AddPhone(PhoneRequest phoneRequest);
+    void AddPhone(PhoneRequest phoneRequest);
 
-   List<PhoneResponse> GetAllPhones();
+    List<PhoneResponse> GetAllPhones();
+
+    void AddFewPhones(List<PhoneRequest> phoneRequests);
 }

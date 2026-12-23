@@ -13,6 +13,27 @@ public class PhonesServices : IPhonesService
         _db = db;
     }
 
+    public void AddFewPhones(List<PhoneRequest> phoneRequests)
+    {
+        foreach (var phoneRequest in phoneRequests)
+        {
+            var phoneModel = new Core.Entities.PhoneModel
+            {
+                Name = phoneRequest.Name,
+                Brand = phoneRequest.Brand,
+                Sku = phoneRequest.Sku,
+                Description = phoneRequest.Description,
+                Price = phoneRequest.Price,
+                Stock = phoneRequest.Stock,
+                StorageGb = phoneRequest.StorageGb,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            };
+            _db.PhoneModels.Add(phoneModel);
+        }
+        _db.SaveChanges();
+    }
+
     public void AddPhone(PhoneRequest phoneRequest)
     {
         var phoneModel = new Core.Entities.PhoneModel
