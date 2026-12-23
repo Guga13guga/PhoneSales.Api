@@ -13,7 +13,7 @@ public class AiService(Client client, IConfiguration configuration,PhoneSalesDbC
     public async Task<AiResponse> GenerateResponseAsync(string prompt,string? systemPrompt, string? interactionId)
     {
         var allPhones = await db.PhoneModels.ToListAsync();
-
+        systemPrompt ??= SystemPrompt;
         var jsonForAi = allPhones.Select(p => new
         {
             p.Id,
